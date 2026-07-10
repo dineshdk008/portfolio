@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dinesh Kumar K — Designer · Developer · Marketer · Editor</title>
+<meta name="description" content="Portfolio of Dinesh Kumar K — a multidisciplinary digital professional working across UI/UX design, Web development, digital marketing, and video editing." />
+<meta name="keywords" content="Dinesh Kumar K, UI UX Designer, Web Developer, Digital Marketer, Video Editor, Chennai, Ramco Institute of Technology, ECPE, NLP" />
+<meta name="author" content="Dinesh Kumar K" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Dinesh Kumar K — Design. Develop. Market. Edit." />
+<meta property="og:description" content="I design, build, market and edit great ideas that deserve to look good, work well, and reach people." />
+<meta property="og:image" content="assets/images/og-cover.jpg" />
+<meta property="og:url" content="https://dineshkumark.dev" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Dinesh Kumar K — Design. Develop. Market. Edit." />
+<meta name="twitter:description" content="Portfolio of a multidisciplinary digital professional — UI/UX, development, marketing, video." />
+<meta name="twitter:image" content="assets/images/og-cover.jpg" />
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='46' height='46' x='2' y='2' rx='6' fill='%234F7CFF'/%3E%3Crect width='46' height='46' x='52' y='2' rx='6' fill='%239B5CFF'/%3E%3Crect width='46' height='46' x='2' y='52' rx='6' fill='%23D4AF6A'/%3E%3Crect width='46' height='46' x='52' y='52' rx='6' fill='%23F2F2F5'/%3E%3C/svg%3E" />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dinesh Kumar K",
+  "jobTitle": "UI/UX Designer & Web Developer",
+  "url": "https://dineshkumark.dev",
+  "email": "mailto:dineshdk1904@gmail.com",
+  "affiliation": "Ramco Institute of Technology",
+  "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN" }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet" />
+
+<!-- Tailwind (via CDN, config extended below) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          void: '#050505',
+          panel: '#0a0a0d',
+          blue: '#4f7cff',
+          violet: '#9b5cff',
+          gold: '#d4af6a',
+        },
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<link rel="stylesheet" href="css/style.css" />
+
+<!-- GSAP + ScrollTrigger + Lenis -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+
+<body class="bg-void font-body antialiased">
+
+<!-- ==========================================================================
+     LOADER
+     ========================================================================== -->
+<div id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <div class="flex flex-col items-center gap-8">
+    <div class="loader-quad" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="flex flex-col items-center gap-3">
+      <div class="w-48 h-[2px] bg-white/10 overflow-hidden rounded-full">
+        <div id="loader-bar" class="h-full bg-gradient-to-r from-blue to-violet" style="width:0%"></div>
+      </div>
+      <span class="font-display text-xs tracking-[0.3em] text-[var(--muted)]"><span id="loader-pct">000</span>%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="cursor-label">VIEW</span></div>
+
+<!-- Scroll progress -->
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- Background noise -->
+<div class="noise" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     NAVBAR
+     ========================================================================== -->
+<header id="navbar" class="glass border-b border-white/5">
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between" aria-label="Primary">
+    <a href="#hero" class="font-display text-lg tracking-wide flex items-center gap-3 magnetic">
+      DK<span class="text-[var(--muted)]"></span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-10 font-display text-sm tracking-wide">
+      <li><a href="#hero" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="hidden md:inline-flex btn magnetic items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 text-sm font-display">
+      Let's Talk <span class="btn-arrow">→</span>
+    </a>
+
+    <button id="hamburger" class="md:hidden relative w-9 h-9 flex flex-col justify-center items-center gap-[6px]" aria-label="Toggle menu" aria-expanded="false">
+      <span class="block w-6 h-[1.5px] bg-white transition-transform"></span>
+      <span class="block w-6 h-[1.5px] bg-white transition-opacity"></span>
+      <span class="block w-6 h-[1.5px] bg-white transition-transform"></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile fullscreen menu -->
+<div id="mobile-menu" aria-hidden="true">
+  <ul class="h-full flex flex-col items-center justify-center gap-8 font-display text-3xl">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<main>
+
+<!-- ==========================================================================
+     HERO
+     ========================================================================== -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden px-6">
+  <div class="glow-orb w-[36rem] h-[36rem] bg-blue -top-40 -left-40" data-parallax="30" aria-hidden="true"></div>
+  <div class="glow-orb w-[30rem] h-[30rem] bg-violet bottom-0 -right-20" data-parallax="45" aria-hidden="true"></div>
+  <div class="glow-orb w-64 h-64 bg-gold top-1/3 right-1/4" data-parallax="60" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto text-center">
+    <div class="hero-quad flex justify-center gap-2 mb-8" aria-hidden="true">
+      <span class="w-3.5 h-3.5 rounded-sm bg-blue"></span>
+      <span class="w-3.5 h-3.5 rounded-sm bg-violet"></span>
+      <span class="w-3.5 h-3.5 rounded-sm bg-gold"></span>
+      <span class="w-3.5 h-3.5 rounded-sm bg-white"></span>
+    </div>
+
+    <p class="hero-greeting font-display text-lg md:text-xl text-[var(--muted)] mb-4" data-split="chars">Hello, I'm</p>
+
+    <h1 class="hero-title font-display text-[15vw] md:text-[7.5rem] leading-[0.95] tracking-tight mb-6" data-split="chars">
+      Dinesh Kumar
+    </h1>
+
+    <p class="hero-sub text-lg md:text-2xl text-[var(--muted)] max-w-2xl mx-auto mb-4">
+      I design, build, market and edit great ideas that deserve to
+      <span class="text-gradient font-display">look good, work well, and reach people.</span>
+    </p>
+
+    <p class="font-display text-base md:text-lg text-[var(--muted)] mb-10 h-7">
+      <span id="typing-role" class="text-[var(--text)]"></span><span class="border-r-2 border-blue animate-pulse ml-0.5"></span>
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="#projects" class="hero-cta btn magnetic px-8 py-4 rounded-full bg-white text-black font-display text-sm inline-flex items-center gap-2">
+        View Projects <span class="btn-arrow">→</span>
+      </a>
+      <a href="assets/Dinesh_Kumar.pdf" download class="hero-cta btn magnetic px-8 py-4 rounded-full border border-white/20 font-display text-sm inline-flex items-center gap-2">
+        Download Resume <span class="btn-arrow">↓</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-cue absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--muted)]">
+    <span class="text-xs tracking-[0.3em] font-display">SCROLL</span>
+    <div class="w-[1px] h-10 bg-gradient-to-b from-[var(--muted)] to-transparent"></div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     ABOUT
+     ========================================================================== -->
+<section id="about" class="relative py-28 md:py-40 px-6 max-w-7xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-16 items-start">
+    <div data-reveal="left">
+      <span class="text-xs tracking-[0.2em] text-[var(--muted)] uppercase">About Me</span>
+      <h2 class="font-display text-4xl md:text-5xl mt-4 mb-8 leading-tight" data-split="lines">
+        Four Domains<br />One point of view.
+      </h2>
+      <p class="text-[var(--muted)] text-lg leading-relaxed mb-6">Creative digital professional with a background in Computer Science and expertise in Software Development, UI/UX Design, Video Editing, and Digital Marketing. Skilled in HTML, CSS, JavaScript, PHP, Figma, Canva, Meta Business Suite, and Git, with hands-on experience through academic projects and freelance work.  Seeking an opportunity to learn, contribute, and grow in a collaborative and fast-paced organization.
+      </p>
+      <div class="grid grid-cols-2 gap-6" data-reveal-group>
+        <div data-reveal-item>
+          <div class="font-display text-4xl text-gradient"><span data-counter="7.7">0</span></div>
+          <div class="text-sm text-[var(--muted)] mt-1">CGPA / 10</div>
+        </div>
+        <div data-reveal-item>
+          <div class="font-display text-4xl text-gradient"><span data-counter="10+">0</span>+</div>
+          <div class="text-sm text-[var(--muted)] mt-1">Projects Built</div>
+        </div>
+        <div data-reveal-item>
+          <div class="font-display text-4xl text-gradient"><span data-counter="2">0</span></div>
+          <div class="text-sm text-[var(--muted)] mt-1">Internships</div>
+        </div>
+        <div data-reveal-item>
+          <div class="font-display text-4xl text-gradient"><span data-counter="1">0</span></div>
+          <div class="text-sm text-[var(--muted)] mt-1">IEEE Publication</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-4" data-reveal="right">
+      <!-- Timeline -->
+      <div class="glass rounded-2xl p-6 card-tilt">
+        <div class="flex items-center gap-3 mb-1">
+          <span class="quad-mark q-market"><span></span><span></span><span></span><span></span></span>
+          <span class="font-display text-xs tracking-widest text-[var(--muted)] uppercase">Jul – Oct 2025</span>
+        </div>
+        <h3 class="font-display text-xl mb-1">Ethical Hacking Intern (Remote)</h3>
+        <p class="text-sm text-[var(--muted)]">Supraja Technologies — network security & vulnerability assessment using Wireshark, Nmap, Burp Suite.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-tilt">
+        <div class="flex items-center gap-3 mb-1">
+          <span class="quad-mark q-develop"><span></span><span></span><span></span><span></span></span>
+          <span class="font-display text-xs tracking-widest text-[var(--muted)] uppercase">Aug – Sep 2025</span>
+        </div>
+        <h3 class="font-display text-xl mb-1">Web Development Intern (Remote)</h3>
+        <p class="text-sm text-[var(--muted)]">HEX Softwares — Built a To-Do app, a gym website, and a PHP/MySQL crowdfunding platform.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 card-tilt">
+        <div class="flex items-center gap-3 mb-1">
+          <span class="quad-mark q-edit"><span></span><span></span><span></span><span></span></span>
+          <span class="font-display text-xs tracking-widest text-[var(--muted)] uppercase">Freelancing</span>
+        </div>
+        <h3 class="font-display text-xl mb-1">Kontentlee Media</h3>
+        <p class="text-sm text-[var(--muted)]">Branded video editing, Instagram carousel design, and Meta Ads campaigns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SKILLS
+     ========================================================================== -->
+<section id="skills" class="relative py-28 md:py-40 px-6 max-w-7xl mx-auto">
+  <div class="text-center mb-16" data-reveal="up">
+    <span class="text-xs tracking-[0.2em] text-[var(--muted)] uppercase">Skills</span>
+    <h2 class="font-display text-4xl md:text-5xl mt-4">Technical Expertise</h2>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-10 md:gap-16">
+    <!-- Design -->
+    <div data-reveal="up">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="quad-mark q-design"><span></span><span></span><span></span><span></span></span>
+        <h3 class="font-display text-xl">Designing</h3>
+      </div>
+      <div class="space-y-5" data-reveal-group>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Figma / Sketch / Canva</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Wireframing & Prototyping</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • User Research & Usability Testing</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Develop -->
+    <div data-reveal="up">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="quad-mark q-develop"><span></span><span></span><span></span><span></span></span>
+        <h3 class="font-display text-xl">Development</h3>
+      </div>
+      <div class="space-y-5" data-reveal-group>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Python / Java</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • HTML / CSS / JavaScript / PHP</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • MySQL / MongoDB</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market -->
+    <div data-reveal="up">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="quad-mark q-market"><span></span><span></span><span></span><span></span></span>
+        <h3 class="font-display text-xl">Digital Marketing</h3>
+      </div>
+      <div class="space-y-5" data-reveal-group>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Meta Business Suite</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Meta Ads Manager / Facebook Ads Manager</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Social Media Management</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit -->
+    <div data-reveal="up">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="quad-mark q-edit"><span></span><span></span><span></span><span></span></span>
+        <h3 class="font-display text-xl">Editing</h3>
+      </div>
+      <div class="space-y-5" data-reveal-group>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Capcut / Adobe Photoshop</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Motion Graphics</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+        <div data-reveal-item>
+          <div class="flex justify-between text-sm mb-2"><span> • Social Media Posts & Reels</span></div>
+          <div class="h-1 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue to-violet rounded-full skill-bar" data-width="100"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolkit chips -->
+  <div class="flex flex-wrap justify-center gap-3 mt-20" data-reveal-group>
+    <span class="text-xs px-4 py-2 rounded-full border border-white/10 text-[var(--muted)]" data-reveal-item>Git / GitHub</span>
+    <span class="text-xs px-4 py-2 rounded-full border border-white/10 text-[var(--muted)]" data-reveal-item>NetBeans</span>
+    <span class="text-xs px-4 py-2 rounded-full border border-white/10 text-[var(--muted)]" data-reveal-item>VS Code</span>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     PROJECTS
+     ========================================================================== -->
+<section id="projects" class="relative py-28 md:py-40 px-6 max-w-7xl mx-auto">
+  <div class="mb-16" data-reveal="up">
+    <span class="text-xs tracking-[0.2em] text-[var(--muted)] uppercase">Hands-on Experience</span>
+    <h2 class="font-display text-4xl md:text-6xl mt-4">Projects</h2>
+  </div>
+  <div id="projects-grid"></div>
+</section>
+
+<!-- ==========================================================================
+     MARQUEE
+     ========================================================================== -->
+<section class="py-10 border-y border-white/5 overflow-hidden">
+  <div class="marquee-track font-display text-3xl md:text-5xl text-[var(--muted)]/40 gap-16 pr-16">
+    <span class="flex items-center gap-16 pr-16">
+      <span>UI/UX Designing</span><span class="text-blue">✦</span>
+      <span>Web Development</span><span class="text-violet">✦</span>
+      <span>Digital Marketing</span><span class="text-gold">✦</span>
+      <span>Video Editing</span><span class="text-white">✦</span>
+    </span>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SERVICES
+     ========================================================================== -->
+<section id="services" class="relative py-28 md:py-40 px-6 max-w-7xl mx-auto">
+  <div class="mb-16" data-reveal="up">
+    <span class="text-xs tracking-[0.2em] text-[var(--muted)] uppercase">What I Do</span>
+    <h2 class="font-display text-4xl md:text-5xl mt-4">Cross Domain Knowledge.</h2>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6" data-reveal-group>
+    <div class="glass card-tilt rounded-2xl p-8 group" data-reveal-item>
+      <span class="quad-mark q-design mb-6"><span></span><span></span><span></span><span></span></span>
+      <h3 class="font-display text-2xl mb-3 group-hover:text-gradient transition-all">UI/UX Designing</h3>
+      <p class="text-[var(--muted)] leading-relaxed">Wireframes, prototypes, and usability-tested interfaces — in Figma, Sketch, and Canva.</p>
+    </div>
+    <div class="glass card-tilt rounded-2xl p-8 group" data-reveal-item>
+      <span class="quad-mark q-develop mb-6"><span></span><span></span><span></span><span></span></span>
+      <h3 class="font-display text-2xl mb-3 group-hover:text-gradient transition-all">Frontend Development</h3>
+      <p class="text-[var(--muted)] leading-relaxed">Responsive, production-ready builds in HTML, CSS, JavaScript, PHP, and Python-backed systems.</p>
+    </div>
+    <div class="glass card-tilt rounded-2xl p-8 group" data-reveal-item>
+      <span class="quad-mark q-market mb-6"><span></span><span></span><span></span><span></span></span>
+      <h3 class="font-display text-2xl mb-3 group-hover:text-gradient transition-all">Digital Marketing</h3>
+      <p class="text-[var(--muted)] leading-relaxed">Meta Ads campaigns and Business Suite management built for brands that need to actually convert.</p>
+    </div>
+    <div class="glass card-tilt rounded-2xl p-8 group" data-reveal-item>
+      <span class="quad-mark q-edit mb-6"><span></span><span></span><span></span><span></span></span>
+      <h3 class="font-display text-2xl mb-3 group-hover:text-gradient transition-all">Video Editing</h3>
+      <p class="text-[var(--muted)] leading-relaxed">Branded content and motion-tracked graphics for Kontentlee Media.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CONTACT
+     ========================================================================== -->
+<section id="contact" class="relative py-28 md:py-40 px-6 max-w-4xl mx-auto">
+  <div class="text-center mb-16" data-reveal="up">
+    <span class="text-xs tracking-[0.2em] text-[var(--muted)] uppercase">Let's Connect</span>
+    <h2 class="font-display text-4xl md:text-6xl mt-4">Let's build something</h2>
+    <p class="text-[var(--muted)] mt-6 max-w-xl mx-auto">Seeking opportunities in UI/UX Design, Front-End Development and Digital Marketing. Think I'd be a great fit for your team or project? Let's connect and create something impactful together.</p>
+  </div>
+
+  <form id="contact-form" class="space-y-10" data-reveal="up">
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="field">
+        <input type="text" id="name" name="name" required placeholder=" " class="w-full py-3 text-lg bg-transparent" />
+        <label for="name" class="absolute left-0 top-3 text-[var(--muted)] pointer-events-none">Your Name</label>
+      </div>
+      <div class="field">
+        <input type="email" id="email" name="email" required placeholder=" " class="w-full py-3 text-lg bg-transparent" />
+        <label for="email" class="absolute left-0 top-3 text-[var(--muted)] pointer-events-none">Your Email</label>
+      </div>
+    </div>
+    <div class="field">
+      <input type="text" id="subject" name="subject" required placeholder=" " class="w-full py-3 text-lg bg-transparent" />
+      <label for="subject" class="absolute left-0 top-3 text-[var(--muted)] pointer-events-none">Subject</label>
+    </div>
+    <div class="field">
+      <textarea id="message" name="message" required placeholder=" " rows="4" class="w-full py-3 text-lg bg-transparent resize-none"></textarea>
+      <label for="message" class="absolute left-0 top-3 text-[var(--muted)] pointer-events-none">Your Message</label>
+    </div>
+    <div class="text-center">
+      <button type="submit" class="btn magnetic px-10 py-4 rounded-full bg-white text-black font-display text-sm inline-flex items-center gap-2">
+        <span>Send Message</span> <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </form>
+
+  <div class="flex flex-wrap justify-center gap-8 mt-16 text-sm text-[var(--muted)]" data-reveal="up">
+    <a href="mailto:dineshdk1904@gmail.com" class="hover:text-[var(--text)] transition-colors">dineshdk1904@gmail.com</a>
+    <span>·</span>
+    <span>Chennai, Tamil Nadu, IN</span>
+  </div>
+</section>
+
+</main>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer class="relative border-t border-white/5 py-14 px-6">
+  <div class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-6 text-center">
+    <a href="#hero" class="font-display text-lg flex items-center gap-3 magnetic">
+      <span class="quad-mark q-design q-develop q-market q-edit"><span></span><span></span><span></span><span></span></span>
+      Dinesh Kumar K
+    </a>
+
+    <div class="flex items-center justify-center gap-6">
+      <a href="https://www.linkedin.com/in/dineshkumar008/" target="_blank" rel="noopener" aria-label="LinkedIn" class="magnetic w-10 h-10 rounded-full glass flex items-center justify-center hover:text-blue transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+      <a href="https://github.com/dineshdk008" target="_blank" rel="noopener" aria-label="GitHub" class="magnetic w-10 h-10 rounded-full glass flex items-center justify-center hover:text-violet transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.2c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.46-1.19-1.11-1.51-1.11-1.51-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.55 2.34 1.1 2.91.84.09-.66.35-1.1.63-1.36-2.22-.26-4.56-1.13-4.56-5.02 0-1.11.39-2.02 1.03-2.73-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.04A9.4 9.4 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.31 2.75-1.04 2.75-1.04.55 1.41.2 2.45.1 2.71.64.71 1.03 1.62 1.03 2.73 0 3.9-2.34 4.76-4.57 5.01.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.2C22 6.58 17.52 2 12 2z"/></svg>
+      </a>
+      <a href="mailto:dineshdk1904@gmail.com" aria-label="Email" class="magnetic w-10 h-10 rounded-full glass flex items-center justify-center hover:text-gold transition-colors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.25L21 6.5"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" aria-label="Back to top" class="btn magnetic fixed bottom-8 right-8 z-40 w-12 h-12 rounded-full glass flex items-center justify-center">↑</button>
+
+<!-- ==========================================================================
+     SCRIPTS
+     ========================================================================== -->
+<!-- EmailJS (contact form) -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script src="js/loader.js"></script>
+<script src="js/smooth-scroll.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Skill bar fill on reveal
+  document.addEventListener("app:reveal", () => {
+    const bars = document.querySelectorAll(".skill-bar");
+    if (window.gsap && window.ScrollTrigger) {
+      bars.forEach((bar) => {
+        gsap.fromTo(
+          bar,
+          { width: "0%" },
+          {
+            width: bar.dataset.width + "%",
+            duration: 1.4,
+            ease: "power3.out",
+            scrollTrigger: { trigger: bar, start: "top 90%" },
+          }
+        );
+      });
+    } else {
+      bars.forEach((bar) => (bar.style.width = bar.dataset.width + "%"));
+    }
+  });
+</script>
+</body>
+</html>

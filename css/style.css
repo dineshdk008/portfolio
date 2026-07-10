@@ -1,0 +1,443 @@
+/* ==========================================================================
+   DINESH KUMAR K — PORTFOLIO
+   Design tokens + base styles
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --void: #050505;
+  --panel: #0a0a0d;
+  --panel-2: #0e0e13;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --blue: #4f7cff;
+  --violet: #9b5cff;
+  --gold: #d4af6a;
+  --text: #f2f2f5;
+  --muted: #8a8a93;
+  --muted-2: #55555c;
+
+  /* Type */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power4: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--void);
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 768px), (hover: none) {
+  body {
+    cursor: auto;
+  }
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}
+
+::selection {
+  background: var(--violet);
+  color: var(--void);
+}
+
+/* ==========================================================================
+   Custom scrollbar
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--blue), var(--violet));
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Typography helpers
+   ========================================================================== */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--blue) 0%, var(--violet) 55%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+.char,
+.word,
+.line {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   Glass / cards
+   ========================================================================== */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.card-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Custom cursor
+   ========================================================================== */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--text);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(242, 242, 245, 0.5);
+  transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo),
+    border-color 0.3s ease, background 0.3s ease;
+}
+
+.cursor-ring.is-hover {
+  width: 70px;
+  height: 70px;
+  background: rgba(155, 92, 255, 0.12);
+  border-color: var(--violet);
+}
+
+.cursor-ring.is-view {
+  width: 90px;
+  height: 90px;
+  background: rgba(79, 124, 255, 0.15);
+  border-color: var(--blue);
+}
+
+.cursor-ring .cursor-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-ring.is-view .cursor-label {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Loader
+   ========================================================================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--void);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-quad {
+  position: relative;
+  width: 84px;
+  height: 84px;
+}
+
+.loader-quad span {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  opacity: 0.15;
+}
+
+.loader-quad span:nth-child(1) { top: 0; left: 0; background: var(--blue); }
+.loader-quad span:nth-child(2) { top: 0; right: 0; background: var(--violet); }
+.loader-quad span:nth-child(3) { bottom: 0; left: 0; background: var(--gold); }
+.loader-quad span:nth-child(4) { bottom: 0; right: 0; background: var(--text); }
+
+/* ==========================================================================
+   Quadrant mark — signature element (Design / Develop / Market / Edit)
+   ========================================================================== */
+.quad-mark {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  width: 14px;
+  height: 14px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.quad-mark span {
+  border-radius: 1.5px;
+  background: var(--muted-2);
+  transition: background 0.4s ease;
+}
+.quad-mark.q-design span:nth-child(1),
+.quad-mark.q-develop span:nth-child(2),
+.quad-mark.q-market span:nth-child(3),
+.quad-mark.q-edit span:nth-child(4) {
+  background: var(--blue);
+}
+
+/* ==========================================================================
+   Nav
+   ========================================================================== */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: transform 0.5s var(--ease-out-expo), background 0.4s ease;
+}
+#navbar.nav-hidden {
+  transform: translateY(-110%);
+}
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+  transition: width 0.4s var(--ease-out-expo);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile fullscreen menu */
+#mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--void);
+  clip-path: circle(0px at calc(100% - 40px) 40px);
+  transition: clip-path 0.7s var(--ease-power4);
+  pointer-events: none;
+}
+#mobile-menu.open {
+  clip-path: circle(150% at calc(100% - 40px) 40px);
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn .btn-arrow {
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(6px);
+}
+/* Project card CTA — "View the design" / "View the paper" */
+.project-btn {
+  color: var(--text);
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.15);
+  transition: background-color 0.35s var(--ease-out-expo),
+    color 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo);
+}
+.project-btn:hover,
+.project-btn:focus-visible {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: #050505;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: ripple-anim 0.6s ease-out;
+  pointer-events: none;
+}
+@keyframes ripple-anim {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Background atmosphere
+   ========================================================================== */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Marquee
+   ========================================================================== */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Progress bar (scroll)
+   ========================================================================== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--gold));
+  z-index: 200;
+}
+
+/* ==========================================================================
+   Back to top
+   ========================================================================== */
+#back-to-top {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s var(--ease-out-expo);
+  transform: translateY(10px);
+}
+#back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Form
+   ========================================================================== */
+.field {
+  position: relative;
+}
+.field input,
+.field textarea {
+  background: transparent;
+  border-bottom: 1px solid var(--glass-border);
+  transition: border-color 0.3s ease;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 8px 20px -12px var(--blue);
+}
+.field label {
+  transition: transform 0.25s var(--ease-out-expo), color 0.25s ease, font-size 0.25s ease;
+  transform-origin: left;
+}
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label {
+  transform: translateY(-22px) scale(0.75);
+  color: var(--blue);
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility: hidden until JS reveals */
+.reveal {
+  opacity: 0;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
